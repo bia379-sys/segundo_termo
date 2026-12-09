@@ -1,14 +1,16 @@
 const fs = require("node:fs");
 const path = require("node:path");
-const arquivo = path.join(__dirname, "teste.txt");
+const arquivo = path.join(__dirname, "materiais.json");
 
 
 const texto = fs.readFileSync(arquivo, "utf-8");
 const recuperados = JSON.parse(texto);
-console.log(recuperados);
+console.log(recuperados[0].nome);
 console.log(Quantidade: ${recuperados[0].quantidade});
 
 
 try {
-    JSON.parse('[{"id":1}]');
+    JSON.parse('[{"id":1 "nome";"mouse"}]');
+} catch (erro) {
+    console.log("JSON inválido: falta vírgula entre id e nome.");
 }
